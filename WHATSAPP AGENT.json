@@ -1,0 +1,329 @@
+{
+  "name": "WHATSAPP AGENT",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "38bc3d56-9bd4-4198-98f9-e91e77e767e9",
+      "name": "When chat message received",
+      "webhookId": "bda34375-d6fa-4d04-8975-5107bf523763"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "d75bb5ba-cef5-48c5-b4fb-b173c4248934",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        96,
+        160
+      ],
+      "id": "7b45d050-cc24-452a-a159-57758e1ea6f4",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "V4T6pYcTyIBPjsiA",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        224,
+        208
+      ],
+      "id": "32e7ebaf-b600-42d0-bded-b9c436ce8167",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1nuU-XGBZum6X4JIbKOcFWGmQzaODu6sktGB99s-n6cE",
+          "mode": "list",
+          "cachedResultName": "Ahmedabad_100_Restaurants_with_Food_Items",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1nuU-XGBZum6X4JIbKOcFWGmQzaODu6sktGB99s-n6cE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 15363108,
+          "mode": "list",
+          "cachedResultName": "Ahmedabad Restaurants",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1nuU-XGBZum6X4JIbKOcFWGmQzaODu6sktGB99s-n6cE/edit#gid=15363108"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        560,
+        176
+      ],
+      "id": "89d08f74-4498-47cc-ab58-51200f7881fc",
+      "name": "Ahmedabad restaurant",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3NZ44f0QG94Q5EVb",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1nuU-XGBZum6X4JIbKOcFWGmQzaODu6sktGB99s-n6cE",
+          "mode": "list",
+          "cachedResultName": "Ahmedabad_100_Restaurants_with_Food_Items",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1nuU-XGBZum6X4JIbKOcFWGmQzaODu6sktGB99s-n6cE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2015443003,
+          "mode": "list",
+          "cachedResultName": "FAQ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1nuU-XGBZum6X4JIbKOcFWGmQzaODu6sktGB99s-n6cE/edit#gid=2015443003"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        416,
+        208
+      ],
+      "id": "49a75fdc-a044-4e05-84a2-2cd71d5a1a2c",
+      "name": "GET FAQ",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3NZ44f0QG94Q5EVb",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1nuU-XGBZum6X4JIbKOcFWGmQzaODu6sktGB99s-n6cE",
+          "mode": "list",
+          "cachedResultName": "Ahmedabad_100_Restaurants_with_Food_Items",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1nuU-XGBZum6X4JIbKOcFWGmQzaODu6sktGB99s-n6cE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 995446409,
+          "mode": "list",
+          "cachedResultName": "Order",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1nuU-XGBZum6X4JIbKOcFWGmQzaODu6sktGB99s-n6cE/edit#gid=995446409"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": 0,
+            "Customer name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Customer_name', ``, 'string') }}",
+            "Food item ": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Food_item_', ``, 'string') }}",
+            "Orderd date": "={{ $now.toFormat('yyyy-MM-dd HH:mm:ss') }}",
+            "Status": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Status', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Customer name",
+              "displayName": "Customer name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Food item ",
+              "displayName": "Food item ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Orderd date",
+              "displayName": "Orderd date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        608,
+        16
+      ],
+      "id": "3ebfd0ea-632b-4aa6-8d7b-5192f76cfc26",
+      "name": "Post order",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3NZ44f0QG94Q5EVb",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "messages"
+        ],
+        "options": {}
+      },
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "typeVersion": 1,
+      "position": [
+        624,
+        0
+      ],
+      "id": "47fe8d7b-75cc-4e25-8c99-24fa7df10cd7",
+      "name": "WhatsApp Trigger",
+      "webhookId": "63342233-895c-4b61-b4f7-bf096c1c6061"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ahmedabad restaurant": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET FAQ": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post order": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "7c7f8577-62b4-4e56-8c54-39a7fe1b0976",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3b39c42202a1c8334b28058938dac40b2c743a846ca91829e5414b108c8b6f4f"
+  },
+  "nodeGroups": [],
+  "id": "i3DkluVBGtPFGIYY",
+  "tags": []
+}
